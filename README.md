@@ -15,8 +15,8 @@ Course: Team Project – IT, Practical Assignment 2 (advanced)
 
 ## Pull Requests
 
-- Pull Request created by my partner in this repository (statistics page): _link will be added_
-- Pull Request I created in my partner's repository (statistics page): _link will be added_
+- Pull Request created by my partner in this repository (statistics page): https://github.com/vistula-team-project-79822/vistula-task-manager-extended/pull/1
+- Pull Request I created in my partner's repository (statistics page): https://github.com/vistula-team-project-79841/vistula-task-manager-extended/pull/1
 
 ## Database structure
 
