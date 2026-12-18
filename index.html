@@ -31,25 +31,18 @@
     .task-title { font-weight: 600; word-break: break-word; }
     .task-desc { color: var(--muted); font-size: .9rem; margin-top: 2px; word-break: break-word; }
     .completed .task-title { text-decoration: line-through; color: var(--muted); }
-    .category-badge { display: inline-block; margin-top: 6px; padding: 2px 8px; font-size: .75rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 15%, white); color: var(--accent); }
+    .category-badge { display: inline-block; margin-top: 6px; padding: 2px 8px; font-size: .75rem; border-radius: 999px; background: #e4eef6; color: var(--accent); }
     .actions { display: flex; gap: 6px; }
     #status-message { min-height: 1.4em; margin-top: 12px; color: var(--done); }
     #status-message.error { color: var(--error); }
     .empty { color: var(--muted); }
-    nav { display: flex; gap: 16px; align-items: flex-end; }
-    .theme-picker input[type=color] { width: 40px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 6px; }
   </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Task Manager Extended</h1>
-    <nav>
-      <label class="theme-picker">Theme color
-        <span class="row"><input type="color" id="theme-color" value="#1f5f8b"><button type="button" id="theme-reset" class="secondary">Reset</button></span>
-      </label>
-      <a id="statistics-link" href="statistics.html">Statistics</a>
-    </nav>
+<nav><a id="statistics-link" href="statistics.html">Statistics</a></nav>
   </header>
 
   <p id="status-message" role="status"></p>
@@ -104,7 +97,6 @@
     <ul id="task-list"></ul>
   </section>
 </main>
-<script src="theme.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
