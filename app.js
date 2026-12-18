@@ -6,6 +6,17 @@ let headers = {};
 let editingId = null; // null = the form creates a task, a number = it edits that task
 let categories = [];
 
+// Category colors are kept in the browser (localStorage), keyed by category name.
+function getCategoryColors() {
+  try { return JSON.parse(localStorage.getItem("category-colors")) || {}; }
+  catch (e) { return {}; }
+}
+function saveCategoryColor(name, color) {
+  const colors = getCategoryColors();
+  colors[name] = color;
+  try { localStorage.setItem("category-colors", JSON.stringify(colors)); } catch (e) {}
+}
+
 const $ = (id) => document.getElementById(id);
 
 function setStatus(message, isError = false) {
@@ -137,6 +148,11 @@ function renderTasks(tasks) {
     const badge = document.createElement("span");
     badge.className = "category-badge";
     badge.textContent = task.categories ? task.categories.name : "No category";
+    const badgeColor = task.categories ? getCategoryColors()[task.categories.name] : null;
+    if (badgeColor) {
+      badge.style.background = badgeColor;
+      badge.style.color = "#fff";
+    }
     body.appendChild(badge);
 
     const actions = document.createElement("div");
@@ -222,6 +238,7 @@ $("category-form").addEventListener("submit", (event) => {
   if (!name) return setStatus("Category name is required.", true);
   run(async () => {
     await createCategory(name);
+    saveCategoryColor(name, $("category-color").value);
     $("category-name").value = "";
     categories = await getCategories();
     fillCategorySelects();
