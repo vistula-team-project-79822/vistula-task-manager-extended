@@ -28,6 +28,7 @@ The SQL used to create everything is in [`database.sql`](database.sql).
 |--------|------|--------------|
 | id | BIGINT | Primary key, generated automatically |
 | name | TEXT | Required |
+| color | TEXT | Required, hex color for the category badge, default `#1f5f8b` |
 
 **tasks**
 

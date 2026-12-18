@@ -6,17 +6,6 @@ let headers = {};
 let editingId = null; // null = the form creates a task, a number = it edits that task
 let categories = [];
 
-// Category colors are kept in the browser (localStorage), keyed by category name.
-function getCategoryColors() {
-  try { return JSON.parse(localStorage.getItem("category-colors")) || {}; }
-  catch (e) { return {}; }
-}
-function saveCategoryColor(name, color) {
-  const colors = getCategoryColors();
-  colors[name] = color;
-  try { localStorage.setItem("category-colors", JSON.stringify(colors)); } catch (e) {}
-}
-
 const $ = (id) => document.getElementById(id);
 
 function setStatus(message, isError = false) {
@@ -57,13 +46,13 @@ async function api(method, path, body) {
 const getCategories = () => api("GET", "/categories?select=*&order=id.asc");
 
 // POST /categories
-const createCategory = (name) => api("POST", "/categories", { name });
+const createCategory = (name, color) => api("POST", "/categories", { name, color });
 
-// GET /tasks?select=*,categories(name)            all tasks with their category name
+// GET /tasks?select=*,categories(name,color)            all tasks with their category name
 // GET /tasks?...&category_id=eq.1                 tasks of one category
 // GET /tasks?...&completed=eq.false               incomplete tasks
 function getTasks() {
-  let query = "/tasks?select=*,categories(name)&order=id.asc";
+  let query = "/tasks?select=*,categories(name,color)&order=id.asc";
   const category = $("filter-category").value;
   const status = $("filter-status").value;
   if (category !== "all") query += "&category_id=eq." + category;
@@ -148,7 +137,7 @@ function renderTasks(tasks) {
     const badge = document.createElement("span");
     badge.className = "category-badge";
     badge.textContent = task.categories ? task.categories.name : "No category";
-    const badgeColor = task.categories ? getCategoryColors()[task.categories.name] : null;
+    const badgeColor = task.categories ? task.categories.color : null;
     if (badgeColor) {
       badge.style.background = badgeColor;
       badge.style.color = "#fff";
@@ -237,8 +226,7 @@ $("category-form").addEventListener("submit", (event) => {
   const name = $("category-name").value.trim();
   if (!name) return setStatus("Category name is required.", true);
   run(async () => {
-    await createCategory(name);
-    saveCategoryColor(name, $("category-color").value);
+    await createCategory(name, $("category-color").value);
     $("category-name").value = "";
     categories = await getCategories();
     fillCategorySelects();
